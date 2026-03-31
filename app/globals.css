@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand Colors */
+  --color-brand: oklch(0.55 0.18 160);
+  --color-brand-foreground: oklch(0.98 0.01 160);
+  
+  /* Status Colors */
+  --color-danger: oklch(0.55 0.2 25);
+  --color-warning: oklch(0.7 0.18 70);
+  --color-success: oklch(0.6 0.15 140);
+  
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  
+  /* Custom Spacing */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  
+  /* Custom Radius */
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --background: oklch(0.99 0.01 160);
+  --foreground: oklch(0.2 0.02 160);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 160);
+  --border: oklch(0.9 0.02 160);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: oklch(0.15 0.02 160);
+    --foreground: oklch(0.98 0.01 160);
+    --card: oklch(0.18 0.02 160);
+    --card-foreground: oklch(0.98 0.01 160);
+    --border: oklch(0.25 0.02 160);
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  *, ::after, ::before {
+    border-color: var(--border);
+  }
 }
