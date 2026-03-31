@@ -1,54 +1,144 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand Colors */
-  --color-brand: oklch(0.55 0.18 160);
-  --color-brand-foreground: oklch(0.98 0.01 160);
-  
-  /* Status Colors */
-  --color-danger: oklch(0.55 0.2 25);
-  --color-warning: oklch(0.7 0.18 70);
-  --color-success: oklch(0.6 0.15 140);
-  
-  /* Typography */
+  /*
+     TONAL AUTHORITY: COLOR PALETTE
+     Based on Material 3 Tonal Logic
+  */
+  --color-primary: #001e40;
+  --color-primary-container: #003366;
+  --color-on-primary: #ffffff;
+
+  --color-secondary: #3f6653;
+  --color-secondary-container: #beead1;
+  --color-on-secondary-container: #436b58;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* SURFACE HIERARCHY (The "No-Line" Rule)
+     Base -> Sectional -> Actionable (Cards/Inputs)
+  */
+  --color-background: #f8f9fa;
+
+  /* Full Material 3 surface container tiers */
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low:    #f3f4f5;
+  --color-surface-container:        #edeeef;
+  --color-surface-container-high:   #e7e8e9;
+  --color-surface-container-highest: #e1e3e4;
+
+  /* Shorthand aliases used by some components */
+  --color-surface-lowest:   var(--color-surface-container-lowest);
+  --color-surface-low:      var(--color-surface-container-low);
+  --color-surface-high:     var(--color-surface-container-high);
+  --color-surface-highest:  var(--color-surface-container-highest);
+
+  --color-on-surface: #191c1d;           /* Primary Text  */
+  --color-on-surface-variant: #40484c;   /* Secondary/De-emphasized Text */
+  --color-outline-variant: rgba(195, 198, 209, 0.2);
+
+  /* EDITORIAL PRECISION: TYPOGRAPHY */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  
-  /* Custom Spacing */
-  --spacing-18: 4.5rem;
-  --spacing-22: 5.5rem;
-  
-  /* Custom Radius */
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  --font-display: var(--font-manrope), var(--font-inter), sans-serif;
+
+  /* INSTITUTIONAL BREATHING ROOM: SPACING */
+  --spacing-section: 4rem;    /* space-16 */
+  --spacing-module: 3rem;     /* space-12 */
+  --spacing-card: 2.5rem;     /* space-10 */
+  --spacing-inset: 1.5rem;    /* space-6  */
+
+  /* ARCHITECTURAL DEPTH: SHADOWS & RADIUS */
+  --shadow-ambient: 0 8px 32px rgba(25, 28, 29, 0.04);
+  --shadow-glass:   0 8px 32px rgba(25, 28, 29, 0.06);
+
+  --radius-md:  0.375rem;  /* Institutional Buttons */
+  --radius-xl:  1rem;      /* Standard Cards        */
+  --radius-2xl: 1.5rem;    /* Hero Containers       */
 }
 
+/* GLOBAL RESET & BASE STYLES */
 :root {
-  --background: oklch(0.99 0.01 160);
-  --foreground: oklch(0.2 0.02 160);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 160);
-  --border: oklch(0.9 0.02 160);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.15 0.02 160);
-    --foreground: oklch(0.98 0.01 160);
-    --card: oklch(0.18 0.02 160);
-    --card-foreground: oklch(0.98 0.01 160);
-    --border: oklch(0.25 0.02 160);
-  }
+  --background: var(--color-background);
+  --foreground: var(--color-on-surface);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-on-surface);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer base {
-  *, ::after, ::before {
-    border-color: var(--border);
+/* RIGID DESIGN SYSTEM UTILITIES */
+@layer utilities {
+  /* ─── Typography Scales ─────────────────────────────────── */
+  .text-display-lg {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .text-headline-sm {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .text-title-sm {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .text-label-sm {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ─── Structural / Brand Blocks ─────────────────────────── */
+  .bg-signature-gradient {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container));
+  }
+
+  /* Glassmorphism — for modal overlays and floating nav only */
+  .glass-morph {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  /* Toast/notification glass surface */
+  .glass {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  /* ─── Elevation ──────────────────────────────────────────── */
+  /* Ambient shadow: felt, not seen — 4% opacity per design spec */
+  .ambient-shadow {
+    box-shadow: 0 8px 32px rgba(25, 28, 29, 0.04);
+  }
+
+  /* Stronger presence for modals — 40px blur, 20px y-offset */
+  .modal-shadow {
+    box-shadow: 0 20px 40px rgba(25, 28, 29, 0.08);
+  }
+
+  /* ─── No-Line Rule Enforcement ───────────────────────────── */
+  .border-none { border: none !important; }
+
+  /* ─── Focus ring reset (inputs use bottom-bar only) ──────── */
+  .focus-ring-none:focus {
+    outline: none;
+    box-shadow: none;
   }
 }
